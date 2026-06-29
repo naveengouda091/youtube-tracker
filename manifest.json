@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Watch Tracker",
+  "description": "Tracks watched time, skipped time, pauses, and paused duration for YouTube videos.",
+  "version": "1.0.0",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["https://www.youtube.com/*", "https://youtu.be/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Watch Tracker"
+  }
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YouTube Watch Tracker</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>YouTube Watch Tracker</h1>
+        <label class="switch" title="Start tracking whenever a YouTube watch tab is active">
+          <input id="autoTrack" type="checkbox">
+          <span></span>
+        </label>
+      </header>
+
+      <label class="field">
+        <span>YouTube video link</span>
+        <input id="trackedUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+      </label>
+
+      <div class="actions">
+        <button id="saveUrl" type="button">Save link</button>
+        <button id="clearUrl" type="button">Track any video</button>
+      </div>
+
+      <section class="metrics" aria-live="polite">
+        <div>
+          <span>Watched</span>
+          <strong id="watched">0s</strong>
+        </div>
+        <div>
+          <span>Skipped</span>
+          <strong id="skipped">0s</strong>
+        </div>
+        <div>
+          <span>Pauses</span>
+          <strong id="pauses">0</strong>
+        </div>
+        <div>
+          <span>Paused time</span>
+          <strong id="paused">0s</strong>
+        </div>
+      </section>
+
+      <p id="status">Open a YouTube video tab to begin.</p>
+
+      <section class="history">
+        <div class="history-header">
+          <h2>Watched videos</h2>
+          <span id="historyCount">0</span>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
